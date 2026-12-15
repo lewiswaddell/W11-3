@@ -1,0 +1,122 @@
+---
+title: "M11 Article Reading and Summary: Mediator/Moderation"
+author: "Leeann Lewis-Waddell"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    number-sections: true
+    code-link: true
+    embed-resources: true
+    output-file: index.html
+editor: visual
+execute:
+  freeze: auto
+---
+
+# Article
+
+Baron, Reuben M., and David A. Kenny (1986), "The Moderator-Mediator Variable Distinction in Social Psychological Research: Conceptual, Strategic, and Statistical Considerations," *Journal of Personality and Social Psychology*, 51 (6), 1173-82. <https://doi.org/10.1037/0022-3514.51.6.1173>
+
+**Purpose:** Researchers often use "moderator" and "mediator" interchangeably. The authors separate the two at three levels (conceptual, strategic, statistical) and give analysis steps for testing each one alone and together.
+
+# Core Definitions
+
+| | Moderator | Mediator |
+|---|---|---|
+| Question answered | **When** or **for whom** does the effect hold? | **How** or **why** does the effect occur? |
+| Role | Changes the direction or strength of the X to Y relation | Carries the effect of X to Y (the generative mechanism) |
+| Causal position | Same level as X; always an independent variable | Caused by X and causes Y; shifts between effect and cause |
+| Statistical signal | Significant X × Z interaction | X effect on Y shrinks once the mediator is controlled |
+| Best used when | X to Y relation is weak or inconsistent | X to Y relation is strong |
+| Ideal relation to X and Y | Uncorrelated with X and Y | Strongly related to both X and Y |
+
+Either type can be manipulated or measured, situational or personal. Mediators are not limited to self-reports or individuals (e.g., group norms, cohesiveness).
+
+# Moderators
+
+## Concept
+
+A moderator is a qualitative (e.g., sex, race, class) or quantitative (e.g., level of reward) variable that affects the direction and/or strength of the relation between a predictor and an outcome.
+
+**Moderator model (Figure 1):** Three paths feed the outcome: the predictor (a), the moderator (b), and their product X × Z (c). The moderator hypothesis is supported if Path c (the interaction) is significant. Main effects (Paths a and b) may also be significant but are not the test.
+
+**Example:** Noise only hurt task performance when it was unpredictable (Glass & Singer, 1972). Controllability moderates the noise effect.
+
+## Testing Moderation by Measurement Level
+
+1. **Case 1, categorical X and categorical Z:** Run a 2 × 2 ANOVA. Moderation is the interaction. Test simple effects only if the interaction is significant.
+2. **Case 2, continuous X and categorical Z:** Do not compare correlations across groups, since unequal variances and unequal measurement error distort them. Compare **unstandardized regression slopes** across groups instead.
+3. **Case 3, categorical X and continuous Z:** The form of moderation must be stated in advance:
+    * **Linear:** Regress Y on X, Z, and XZ. Moderation is a significant XZ term with X and Z controlled.
+    * **Quadratic:** Regress Y on X, Z, XZ, Z², and XZ². Test the XZ² term.
+    * **Step:** Split Z at the presumed step point and treat as Case 1.
+4. **Case 4, continuous X and continuous Z:** Use the product term approach from Case 3 (add Z² for quadratic). For a step function, split Z and treat as Case 2. Measurement error in X or Z lowers power to detect the interaction.
+
+# Mediators
+
+## Concept
+
+A mediator accounts for the relation between predictor and outcome. It explains how outside events take on internal psychological meaning.
+
+**Mediator model (Figure 3):** X affects the mediator (Path a), the mediator affects Y (Path b), and X directly affects Y (Path c). A variable is a mediator when:
+
+1. X significantly predicts the mediator (Path a).
+2. The mediator significantly predicts Y (Path b).
+3. With Paths a and b controlled, the X to Y relation (Path c) drops. Path c reaching zero is the strongest evidence (one dominant mediator). A nonzero Path c suggests several mediators. A significant reduction is a realistic goal.
+
+## Testing Mediation (Three Regressions)
+
+1. Regress the mediator on X. X must affect the mediator.
+2. Regress Y on X. X must affect Y.
+3. Regress Y on both X and the mediator. The mediator must affect Y, and the X effect must be smaller than in Step 2.
+
+**Perfect mediation:** X has no effect on Y once the mediator is controlled.
+
+## Sobel Test of the Indirect Effect
+
+The indirect effect is *ab*. Its exact standard error (under multivariate normality) is:
+
+$$
+SE_{ab} = \sqrt{b^2 s_a^2 + a^2 s_b^2 + s_a^2 s_b^2}
+$$
+
+Sobel's (1982) approximation drops the $s_a^2 s_b^2$ term, which is usually small.
+
+## Threats to Mediation Tests
+
+* **Multicollinearity:** X causes the mediator, so they correlate. This lowers power in Step 3, so check the size of coefficients, not just significance.
+* **Measurement error in the mediator:** Underestimates the mediator effect and overestimates the direct X effect. Successful mediators are the most affected. Fix: use multiple indicators and latent variable structural equation modeling (LISREL, EQS).
+* **Feedback (Y causes the mediator):** Regression assumes it does not. Fix: Smith's (1982) design manipulates one variable that affects only the mediator and another that affects only Y, estimated with two-stage least squares.
+
+# Strategic and Operational Differences
+
+* **Moderator to mediator:** A moderator (e.g., race affecting how well an instructional method works) can point to an underlying mediator (e.g., evaluative anxiety). Prefer moderators that hint at a process.
+* **Mediator to moderator:** A mediator (e.g., perceived control between crowding and performance) can suggest interventions (e.g., suite style dorms, quiet hours).
+* **Measurement:** For a moderator, control is manipulated and measuring perceived control is only a manipulation check. For a mediator, perceived control must be measured independently, ideally with multiple converging measures.
+* **Research focus:** Mediator research cares about the mechanism. Moderator research cares more about the predictor itself.
+
+# Combined Model (Figure 4)
+
+Control can act as both moderator and mediator. Notation: C = manipulated control, S = stressor, P = measured perceived control, O = outcome.
+
+1. **Step 1:** Regress O on C, S, and CS (2 × 2 ANOVA). A CS effect shows moderation.
+2. **Step 2:** Regress P on C, S, and CS, then regress O on C, S, P, and CS. P mediates if S affects P and P affects O. Ideally C strongly affects P but not O.
+3. **Step 3:** Regress O on C, S, P, CS, and PS. If the CS effect drops and PS affects O, then P (not C) moderates the S to O relation.
+
+**Key terms:**
+
+* **Mediated moderation:** The moderation effect (CS on O) is carried through the mediator P.
+* **Moderated mediation:** The mediation effect of P differs across levels of C (tested with a CP term).
+
+# Applications
+
+* **Personal control and crowding:** Prior studies claimed control mediates crowding but never measured perceived control independently. The evidence better supports control as a moderator.
+* **Intention to behavior (Fishbein & Ajzen):** Behavioral intention is a clear mediator of attitudes and norms on behavior. However, factors like gender were wrongly called mediators of the intention to behavior link. Gender is a moderator and needs a Gender × Intention product term.
+* **Traits and attitudes to behavior:** Self-monitoring moderates trait to behavior links. The combined model lets researchers test it as a moderator and also measure the mediating process (e.g., attention, impression management).
+
+# Appendix
+
+* **GitHub Repo:** <https://github.com/lewiswaddell/W11-3.git>
+* **GitHub Pages:** <https://lewiswaddell.github.io/W11-3/>
